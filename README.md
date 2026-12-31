@@ -1,6 +1,23 @@
 # RAM_toolKit
 
-Inspect memory consumption by systemd service from a Linux terminal. The interactive view groups processes by control group and shows service state, process counts and summed resident memory. Shared memory can appear in more than one process.
+**Which Linux service is using all that memory?**
+
+A process list can show a dozen workers with the same name. I wanted to see how much memory the service behind them was using without adding up individual rows by hand.
+
+## What I built
+
+The terminal dashboard asks systemd which processes belong to each service, reads their memory figures from `/proc`, and groups the results by service. You can compare the main process with the rest of its workers and see whether the service is active or enabled.
+
+| If you want to… | Choose |
+| --- | --- |
+| See what’s running now | **4 · Active** |
+| Review services configured to start automatically | **2 · Enabled** |
+| Compare all services, including inactive ones | **1 · All services** |
+| Save a system-wide snapshot for later | `bash ram_audit.sh` |
+
+## Reading the numbers
+
+**RAM** sums resident memory across the service’s processes. Shared pages can appear in several processes, so the total can exceed the physical memory they use together. **Peak** adds up individual high-water marks. Those peaks may have happened at different times.
 
 ## Run locally
 
